@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    tools:context=".MainActivity">
+
+    <!-- 占位，将开关垂直居中 -->
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- 中间的开关按钮 -->
+    <androidx.appcompat.widget.SwitchCompat
+        android:id="@+id/switch_monitor"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="启用前置摄像头人脸距离检测"
+        android:layout_gravity="center_horizontal"
+        android:checked="false" />
+
+    <!-- 说明文字放在开关下方并居中 -->
+    <TextView
+        android:id="@+id/desc"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="当检测到距离小于设定值时，将震动并弹窗提醒。"
+        android:layout_marginTop="12dp"
+        android:layout_gravity="center_horizontal" />
+
+    <!-- 提醒间隔设置（秒） -->
+    <TextView
+        android:id="@+id/interval_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="提醒间隔：30 秒"
+        android:layout_marginTop="12dp"
+        android:layout_gravity="center_horizontal" />
+
+    <SeekBar
+        android:id="@+id/seek_interval"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:min="5"
+        android:max="120"
+        android:progress="30" />
+
+    <!-- 提醒距离设置（厘米） -->
+    <TextView
+        android:id="@+id/distance_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="提醒距离：100 cm"
+        android:layout_marginTop="12dp"
+        android:layout_gravity="center_horizontal" />
+
+    <SeekBar
+        android:id="@+id/seek_distance"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:min="30"
+        android:max="200"
+        android:progress="100" />
+
+    <!-- 立即检测按钮 -->
+    <Button
+        android:id="@+id/btn_measure_once"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="立即检测"
+        android:layout_marginTop="16dp"
+        android:layout_gravity="center_horizontal" />
+
+    <!-- 底部占位保持整体居中 -->
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+</LinearLayout>
