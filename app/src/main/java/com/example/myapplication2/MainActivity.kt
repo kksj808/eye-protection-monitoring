@@ -131,7 +131,6 @@ class MainActivity : AppCompatActivity() {
             ensureOverlayPermission()
         }
     }
-
     private fun ensurePermissions(): Boolean {
         val perms = mutableListOf(Manifest.permission.CAMERA)
         if (Build.VERSION.SDK_INT >= 33) perms.add(Manifest.permission.POST_NOTIFICATIONS)
@@ -157,7 +156,6 @@ class MainActivity : AppCompatActivity() {
             .show()
         return false
     }
-
     private fun startMonitorService() {
         val intent = Intent(this, DistanceMonitorService::class.java)
         ContextCompat.startForegroundService(this, intent)

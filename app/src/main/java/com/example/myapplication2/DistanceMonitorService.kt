@@ -145,7 +145,6 @@ class DistanceMonitorService : LifecycleService() {
             if (now - lastAlertTime >= interval) {
                 lastAlertTime = now
                 vibrateOnce(300)
-                // 优先使用系统悬浮窗；权限不足时回退为全屏通知
                 val shown = AlertOverlay.tryShow(this, distanceMeters, threshold)
                 if (!shown) {
                     triggerAlert()
@@ -251,4 +250,3 @@ private fun ImageProxy.yuv420ToBitmap(): Bitmap? {
     val imageBytes = out.toByteArray()
     return android.graphics.BitmapFactory.decodeByteArray(imageBytes, 0, imageBytes.size)
 }
-

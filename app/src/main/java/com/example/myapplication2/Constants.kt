@@ -5,4 +5,3 @@ object PrefsKeys {
     const val ALERT_INTERVAL_MS = "alert_interval_ms"
     const val DISTANCE_THRESHOLD_CM = "distance_threshold_cm"
 }
-
